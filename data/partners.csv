@@ -1,0 +1,4 @@
+name,contact,kind,active,monthlylimit
+Northside Food Bank,northside@example.org,standard,true,60
+Riverside Community Center,riverside@example.org,standard,true,40
+Lakeview Emergency Shelter,lakeview@example.org,emergency,true,100

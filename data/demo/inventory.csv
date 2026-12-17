@@ -1,0 +1,18 @@
+kind,name,stock,reserved,minimum,expiry
+supply,Rice,70,0,20,2027-06-30
+supply,Canned Beans,168,0,40,2027-03-15
+supply,Water Bottle,150,0,60,2027-01-05
+supply,Pasta,50,0,20,2027-04-20
+supply,Soap,57,0,20,2028-01-01
+supply,Toothpaste,24,0,20,2026-12-29
+supply,Sanitary Pads,67,0,15,2028-02-01
+supply,Blanket,38,0,15,none
+supply,Tarp,8,0,10,none
+supply,Sleeping Mat,14,0,8,none
+supply,Flashlight,3,0,5,none
+supply,Infant Formula,1,0,10,2026-12-24
+supply,Hand Sanitizer,15,0,10,2027-11-30
+kit,Food Kit,12,12,10,none
+kit,Hygiene Kit,10,10,10,none
+kit,Shelter Kit,10,0,5,none
+kit,Baby Care Kit,10,0,5,none

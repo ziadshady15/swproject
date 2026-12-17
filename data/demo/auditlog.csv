@@ -1,0 +1,37 @@
+time,user,action
+2026-12-17 20:16:36,system,demo started
+2026-12-17 20:16:36,partner,denied: runallocation
+2026-12-17 20:16:36,vol,denied: recorddonation
+2026-12-17 20:16:36,donor,record donation DN5: 10 Rice from Cedar Family Trust
+2026-12-17 20:16:36,donor,denied: recorddonation for another donor
+2026-12-17 20:16:36,ware,import 4 donations from greenaid
+2026-12-17 20:16:36,ware,import 3 donations from hopenet
+2026-12-17 20:16:36,ware,define kit Baby Care Kit
+2026-12-17 20:16:36,ware,build 4 of 4 Hygiene Kit
+2026-12-17 20:16:36,ware,build 10 of 50 Baby Care Kit
+2026-12-17 20:16:36,partner,submit request R7 food x0 for Northside Food Bank -> rejected
+2026-12-17 20:16:36,partner,submit request R8 food x15 for Northside Food Bank -> rejected
+2026-12-17 20:16:36,partner,submit request R9 shelter x100 for Northside Food Bank -> rejected
+2026-12-17 20:16:36,partner,submit request R10 shelter x5 for Northside Food Bank -> under review
+2026-12-17 20:16:36,coord,submit request R11 food x15 for Lakeview Emergency Shelter -> under review
+2026-12-17 20:16:36,review,review request R4 -> approved
+2026-12-17 20:16:36,review,review request R11 -> approved
+2026-12-17 20:16:36,review,review request R10 -> rejected
+2026-12-17 20:16:36,ware,build 6 of 6 Shelter Kit
+2026-12-17 20:16:36,coord,run Strategy fairshare -> 5 allocations
+2026-12-17 20:16:36,coord,run Strategy fifo -> 0 allocations
+2026-12-17 20:16:36,disp,create delivery D2 for Strategy A6
+2026-12-17 20:16:36,disp,run: assign volunteer V1 (Salma Ezz) to D2
+2026-12-17 20:16:36,disp,run: schedule pickup of D2 at 2026-12-19 09:00
+2026-12-17 20:16:36,disp,cancel: schedule pickup of D2 at 2026-12-19 09:00
+2026-12-17 20:16:36,disp,retry: schedule pickup of D2 at 2026-12-19 09:00
+2026-12-17 20:16:36,vol,denied: confirmhandoff of a delivery that is not yours
+2026-12-17 20:16:36,vol,run: confirm handoff of D2 (8 Shelter Kit)
+2026-12-17 20:16:36,disp,run: confirm handoff of D1 (10 Food Kit)
+2026-12-17 20:16:36,disp,cancel refused: confirm handoff of D1 (10 Food Kit)
+2026-12-17 20:16:36,disp,create delivery D3 for Strategy A2
+2026-12-17 20:16:36,disp,run: assign volunteer V3 (Nour Hassan) to D3
+2026-12-17 20:16:36,disp,run: mark D3 failed: road closed
+2026-12-17 20:16:36,disp,cancel: mark D3 failed: road closed
+2026-12-17 20:16:36,disp,run: schedule pickup of D3 at 2026-12-20 11:00
+2026-12-17 20:16:36,disp,run: confirm handoff of D3 (8 Food Kit)

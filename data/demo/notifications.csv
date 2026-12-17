@@ -1,0 +1,32 @@
+id,to,level,text,time
+M1,warehouse,warning,shortage: Toothpaste available 4 (minimum 20),2026-12-17 20:16:36
+M2,warehouse,warning,shortage: Infant Formula available 3 (minimum 10),2026-12-17 20:16:36
+M3,warehouse,warning,shortage: Hygiene Kits available 6 (minimum 10),2026-12-17 20:16:36
+M4,Northside Food Bank,info,request R5 (hygiene x70) is now rejected: monthly limit is 60 Builder and 20 are already requested,2026-12-17 20:16:36
+M5,Lakeview Emergency Shelter,info,request R6 (food x10) is now allocated,2026-12-17 20:16:36
+M6,warehouse,warning,shortage: Infant Formula available 1 (minimum 10),2026-12-17 20:16:36
+M7,Northside Food Bank,info,request R7 (food x0) is now rejected: quantity must be more than 0,2026-12-17 20:16:36
+M8,Northside Food Bank,info,request R8 (food x15) is now rejected: an open food request already exists (R1),2026-12-17 20:16:36
+M9,Northside Food Bank,info,request R9 (shelter x100) is now rejected: monthly limit is 60 Builder and 20 are already requested,2026-12-17 20:16:36
+M10,Northside Food Bank,info,request R10 (shelter x5) is now under review,2026-12-17 20:16:36
+M11,Lakeview Emergency Shelter,info,request R11 (food x15) is now under review,2026-12-17 20:16:36
+M12,Riverside Community Center,info,request R4 (food x15) is now approved,2026-12-17 20:16:36
+M13,Lakeview Emergency Shelter,info,request R11 (food x15) is now approved,2026-12-17 20:16:36
+M14,Northside Food Bank,info,request R10 (shelter x5) is now rejected: reviewer: shelter needs are covered by Lakeview this month,2026-12-17 20:16:36
+M15,warehouse,warning,shortage: Tarp available 8 (minimum 10),2026-12-17 20:16:36
+M16,warehouse,warning,shortage: Flashlight available 3 (minimum 5),2026-12-17 20:16:36
+M17,warehouse,warning,shortage: Food Kits available 6 (minimum 10),2026-12-17 20:16:36
+M18,warehouse,critical,shortage: Food Kits available 0 (minimum 10),2026-12-17 20:16:36
+M19,coord,critical,escalated shortage: Food Kits available 0 (minimum 10),2026-12-17 20:16:36
+M20,warehouse,critical,shortage: Hygiene Kits available 0 (minimum 10),2026-12-17 20:16:36
+M21,coord,critical,escalated shortage: Hygiene Kits available 0 (minimum 10),2026-12-17 20:16:36
+M22,Northside Food Bank,info,request R1 (food x20) is now partial,2026-12-17 20:16:36
+M23,Riverside Community Center,info,request R4 (food x15) is now partial,2026-12-17 20:16:36
+M24,Lakeview Emergency Shelter,info,request R11 (food x15) is now partial,2026-12-17 20:16:36
+M25,Riverside Community Center,info,request R3 (hygiene x10) is now allocated,2026-12-17 20:16:36
+M26,Lakeview Emergency Shelter,info,request R2 (shelter x8) is now allocated,2026-12-17 20:16:36
+M27,Lakeview Emergency Shelter,info,request R2 (shelter x8) is now delivered,2026-12-17 20:16:36
+M28,Lakeview Emergency Shelter,info,request R6 (food x10) is now delivered,2026-12-17 20:16:36
+M29,Northside Food Bank,info,request R1 (food x20) is now delivery failed,2026-12-17 20:16:36
+M30,Northside Food Bank,info,request R1 (food x20) is now partial,2026-12-17 20:16:36
+M31,Northside Food Bank,info,request R1 (food x20) is now partly delivered,2026-12-17 20:16:36

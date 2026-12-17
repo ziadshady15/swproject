@@ -1,0 +1,6 @@
+id,to,level,text,time
+M1,warehouse,warning,shortage: Toothpaste available 4 (minimum 20),2026-12-17 04:02:34
+M2,warehouse,warning,shortage: Infant Formula available 3 (minimum 10),2026-12-17 04:02:34
+M3,warehouse,warning,shortage: Hygiene Kits available 6 (minimum 10),2026-12-17 04:02:34
+M4,Northside Food Bank,info,request R5 (hygiene x70) is now rejected: monthly limit is 60 Builder and 20 are already requested,2026-12-17 04:02:34
+M5,Lakeview Emergency Shelter,info,request R6 (food x10) is now allocated,2026-12-17 04:02:34

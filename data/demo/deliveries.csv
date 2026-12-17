@@ -1,0 +1,4 @@
+id,allocationid,volunteer,pickuptime,status,note
+D1,A1,V2,2026-12-18 10:00,delivered,
+D2,A6,V1,2026-12-19 09:00,delivered,
+D3,A2,V3,2026-12-20 11:00,delivered,

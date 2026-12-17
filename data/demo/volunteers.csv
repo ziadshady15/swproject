@@ -1,0 +1,6 @@
+id,name,days,busy
+V1,Salma Ezz,Mon;Wed;Fri,false
+V2,Youssef Ali,Tue;Thu,false
+V3,Nour Hassan,Sat;Sun,false
+V4,Ahmed Fouad,Mon;Tue;Wed,false
+V5,Dina Magdy,Thu;Fri;Sat,false

@@ -1,0 +1,13 @@
+id,donor,item,quantity,expiry,received,source
+DN1,Cedar Family Trust,Rice,40,2027-06-30,2026-11-20,manual
+DN2,Maple Street Church,Blanket,25,none,2026-11-25,manual
+DN3,Cedar Family Trust,Water Bottle,100,2027-01-05,2026-12-02,manual
+DN4,Sunrise Bakery Co,Pasta,30,2027-04-20,2026-12-08,manual
+DN5,Cedar Family Trust,Rice,10,2027-06-30,2026-12-17,manual
+DN6,GreenAid Volunteers Club,Toothpaste,24,2027-09-30,2026-12-14,GreenAid
+DN7,GreenAid Volunteers Club,Soap,30,2028-01-01,2026-12-14,GreenAid
+DN8,Oakridge Garden Group,Canned Beans,48,2027-08-15,2026-12-15,GreenAid
+DN9,Oakridge Garden Group,Blanket,10,none,2026-12-15,GreenAid
+DN10,HopeNet Youth Circle,Infant Formula,18,2027-05-10,2026-12-12,HopeNet
+DN11,HopeNet Youth Circle,Sanitary Pads,40,2028-02-01,2026-12-12,HopeNet
+DN12,Willow Lane Neighbors,Hand Sanitizer,25,2027-11-30,2026-12-13,HopeNet
