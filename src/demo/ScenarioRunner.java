@@ -3,10 +3,10 @@ package demo;
 import app.Main;
 import Singleton.AuditLog;
 import Singleton.Inventory;
-import Adapter.GreenAidCsvAdapter;
-import Adapter.GreenAidCsvFile;
-import Adapter.HopeNetJsonAdapter;
-import Adapter.HopeNetJsonFile;
+import Adapter.AmanJsonAdapter;
+import Adapter.AmanJsonFile;
+import Adapter.TybaJsonAdapter;
+import Adapter.TybaJsonFile;
 import Adapter.StandardDonationSource;
 import java.io.File;
 import java.util.LinkedHashMap;
@@ -94,18 +94,18 @@ public class ScenarioRunner {
         } catch (SecurityException e) {
             System.out.println("partner runs allocation -> " + e.getMessage());
         }
-        System.out.println("partner views own requests -> " + partner.viewrequests().size() + " Factory");
+        System.out.println("partner views own requests -> " + partner.viewrequests().size() + " requests");
         ReliefService volunteer = login("vol", "vol123");
         try {
-            volunteer.recorddonation("Cedar Family Trust", "Rice", 10, "2027-06-30");
+            volunteer.recorddonation("Hassan Family Trust", "Rice", 10, "2027-06-30");
         } catch (SecurityException e) {
             System.out.println("volunteer records a donation -> " + e.getMessage());
         }
         ReliefService donor = login("donor", "donor123");
-        Donation d = donor.recorddonation("Cedar Family Trust", "Rice", 10, "2027-06-30");
+        Donation d = donor.recorddonation("Hassan Family Trust", "Rice", 10, "2027-06-30");
         System.out.println("donor records own donation -> allowed: " + d);
         try {
-            donor.recorddonation("Maple Street Church", "Rice", 5, "2027-06-30");
+            donor.recorddonation("Shubra Neighbors Fund", "Rice", 5, "2027-06-30");
         } catch (SecurityException e) {
             System.out.println("donor records for someone else -> " + e.getMessage());
         }
@@ -123,25 +123,33 @@ public class ScenarioRunner {
         StandardDonationSource standard = new StandardDonationSource("data/demo/donations.csv");
         List<DonationRecord> own = standard.readdonations();
         System.out.println("StandardDonationSource reads the app's own file: " + own.size() + " records, first: " + own.get(0));
-        GreenAidCsvFile greenfile = new GreenAidCsvFile("data/import/greenaid_donations.csv");
-        System.out.println("GreenAid raw line (different format): " + greenfile.readlines().get(0));
-        GreenAidCsvAdapter greenadapter = new GreenAidCsvAdapter(greenfile);
-        System.out.println("same line through GreenAidCsvAdapter: " + greenadapter.readdonations().get(0));
-        HopeNetJsonAdapter hopeadapter = new HopeNetJsonAdapter(new HopeNetJsonFile("data/import/hopenet_donations.json"));
-        System.out.println("first HopeNet JSON object through HopeNetJsonAdapter: " + hopeadapter.readdonations().get(0));
+        AmanJsonFile amanfile = new AmanJsonFile("data/import/aman_donations.json");
+        System.out.println("Aman raw JSON (different format): " + firstobject(amanfile.readjson()));
+        AmanJsonAdapter amanadapter = new AmanJsonAdapter(amanfile);
+        System.out.println("same object through AmanJsonAdapter: " + amanadapter.readdonations().get(0));
+        TybaJsonFile tybafile = new TybaJsonFile("data/import/tyba_donations.json");
+        System.out.println("Tyba raw JSON (other field names): " + firstobject(tybafile.readjson()));
+        TybaJsonAdapter tybaadapter = new TybaJsonAdapter(tybafile);
+        System.out.println("same object through TybaJsonAdapter: " + tybaadapter.readdonations().get(0));
         ReliefService ware = login("ware", "ware123");
         System.out.println("Toothpaste before import: " + inventory.getsupply("Toothpaste") + ", Infant Formula: " + inventory.getsupply("Infant Formula"));
-        List<Donation> green = ware.importdonations("greenaid");
-        List<Donation> hope = ware.importdonations("hopenet");
-        System.out.println("imported " + green.size() + " GreenAid and " + hope.size() + " HopeNet donations:");
-        for (Donation d : green) {
+        List<Donation> aman = ware.importdonations("aman");
+        List<Donation> tyba = ware.importdonations("tyba");
+        System.out.println("imported " + aman.size() + " Aman and " + tyba.size() + " Tyba donations:");
+        for (Donation d : aman) {
             System.out.println("  " + d);
         }
-        for (Donation d : hope) {
+        for (Donation d : tyba) {
             System.out.println("  " + d);
         }
         System.out.println("Toothpaste after import: " + inventory.getsupply("Toothpaste") + ", Infant Formula: " + inventory.getsupply("Infant Formula")
-                + ", new item Hand Sanitizer: " + inventory.getsupply("Hand Sanitizer"));
+                + ", new items Lentils: " + inventory.getsupply("Lentils") + ", Hand Sanitizer: " + inventory.getsupply("Hand Sanitizer"));
+    }
+
+    static String firstobject(String json) {
+        int start = json.indexOf("{");
+        int end = json.indexOf("}");
+        return json.substring(start, end + 1);
     }
 
     static void builder() {
@@ -173,8 +181,8 @@ public class ScenarioRunner {
 
     static void factorymethod() {
         header("Factory Method: partners create requests");
-        Partner northside = store.findpartner("Northside Food Bank");
-        Partner lakeview = store.findpartner("Lakeview Emergency Shelter");
+        Partner northside = store.findpartner("Nile Food Bank");
+        Partner lakeview = store.findpartner("Cairo Emergency Shelter");
         String[] types = {"food", "hygiene", "shelter"};
         for (String type : types) {
             ReliefRequest r = northside.createrequest(type, 5, "demo");
@@ -196,20 +204,19 @@ public class ScenarioRunner {
     static void chain() {
         header("Chain of Responsibility: request verification");
         ReliefService partner = login("partner", "partner123");
-        show(partner.submitrequest("Northside Food Bank", "food", 0, "school lunches"));
-        show(partner.submitrequest("Northside Food Bank", "food", 15, "school lunches"));
-        show(partner.submitrequest("Northside Food Bank", "shelter", 100, "new shelter wing"));
-        ReliefRequest wait1 = partner.submitrequest("Northside Food Bank", "shelter", 5, "winter outreach");
+        show(partner.submitrequest("Nile Food Bank", "food", 0, "school lunches"));
+        show(partner.submitrequest("Nile Food Bank", "food", 15, "school lunches"));
+        show(partner.submitrequest("Nile Food Bank", "shelter", 100, "new shelter wing"));
+        ReliefRequest wait1 = partner.submitrequest("Nile Food Bank", "shelter", 5, "winter outreach");
         show(wait1);
         ReliefService coord = login("coord", "coord123");
-        ReliefRequest wait2 = coord.submitrequest("Lakeview Emergency Shelter", "food", 15, "kitchen restock after flood");
+        ReliefRequest wait2 = coord.submitrequest("Cairo Emergency Shelter", "food", 15, "kitchen restock after flood");
         show(wait2);
-        ReliefService review = login("review", "review123");
-        review.reviewrequest("R4", true, "address verified");
-        review.reviewrequest(wait2.getid(), true, "flood confirmed");
-        review.reviewrequest(wait1.getid(), false, "shelter needs are covered by Lakeview this month");
-        System.out.println("after the reviewer decided:");
-        for (ReliefRequest r : review.viewrequests()) {
+        coord.reviewrequest("R4", true, "address verified");
+        coord.reviewrequest(wait2.getid(), true, "flood confirmed");
+        coord.reviewrequest(wait1.getid(), false, "shelter needs are covered by Cairo Emergency Shelter this month");
+        System.out.println("after the coordinator reviewed:");
+        for (ReliefRequest r : coord.viewrequests()) {
             System.out.println("  " + r);
         }
     }
@@ -221,7 +228,7 @@ public class ScenarioRunner {
     static void observer() {
         header("Observer: partner messages and shortage alerts");
         ReliefService partner = login("partner", "partner123");
-        System.out.println("PartnerNotifier filled the Northside inbox while the chain ran:");
+        System.out.println("PartnerNotifier filled the Nile Food Bank inbox while the chain ran:");
         for (Message m : partner.viewnotifications()) {
             System.out.println("  " + m);
         }
@@ -275,17 +282,17 @@ public class ScenarioRunner {
 
     static void command() {
         header("Command: volunteer dispatch with cancel and retry");
-        ReliefService disp = login("disp", "disp123");
+        ReliefService coord = login("coord", "coord123");
         Allocation shelter = findallocation("R2");
         Allocation food = findallocation("R1");
-        Delivery d2 = disp.createdelivery(shelter.getid());
+        Delivery d2 = coord.createdelivery(shelter.getid());
         System.out.println("created " + d2);
-        System.out.println(disp.assignvolunteer(d2.getid(), "V2"));
-        System.out.println(disp.assignvolunteer(d2.getid(), "V1"));
-        System.out.println(disp.schedulepickup(d2.getid(), "2026-12-19 09:00"));
-        System.out.println(disp.canceldispatch());
+        System.out.println(coord.assignvolunteer(d2.getid(), "V2"));
+        System.out.println(coord.assignvolunteer(d2.getid(), "V1"));
+        System.out.println(coord.schedulepickup(d2.getid(), "2026-12-19 09:00"));
+        System.out.println(coord.canceldispatch());
         System.out.println("  now " + d2);
-        System.out.println(disp.retrydispatch());
+        System.out.println(coord.retrydispatch());
         System.out.println("  now " + d2);
         ReliefService vol = login("vol", "vol123");
         try {
@@ -294,18 +301,17 @@ public class ScenarioRunner {
             System.out.println("volunteer V1 confirms D1 -> " + e.getMessage());
         }
         System.out.println("volunteer V1 confirms own delivery -> " + vol.confirmhandoff(d2.getid()));
-        System.out.println(disp.confirmhandoff("D1"));
-        System.out.println(disp.canceldispatch());
-        Delivery d3 = disp.createdelivery(food.getid());
+        System.out.println(coord.confirmhandoff("D1"));
+        System.out.println(coord.canceldispatch());
+        Delivery d3 = coord.createdelivery(food.getid());
         System.out.println("created " + d3);
-        System.out.println(disp.assignvolunteer(d3.getid(), "V3"));
-        System.out.println(disp.markfailed(d3.getid(), "road closed"));
+        System.out.println(coord.assignvolunteer(d3.getid(), "V3"));
+        System.out.println(coord.markfailed(d3.getid(), "road closed"));
         System.out.println("  now " + d3);
-        System.out.println(disp.canceldispatch());
+        System.out.println(coord.canceldispatch());
         System.out.println("  now " + d3);
-        System.out.println(disp.schedulepickup(d3.getid(), "2026-12-20 11:00"));
-        System.out.println(disp.confirmhandoff(d3.getid()));
-        ReliefService coord = login("coord", "coord123");
+        System.out.println(coord.schedulepickup(d3.getid(), "2026-12-20 11:00"));
+        System.out.println(coord.confirmhandoff(d3.getid()));
         List<String> log = coord.viewauditlog();
         System.out.println("audit log, last 12 lines:");
         for (int i = Math.max(0, log.size() - 12); i < log.size(); i++) {

@@ -30,7 +30,7 @@ public class DonationsScreen extends Screen {
     private final JTextField quantity = new JTextField(6);
     private final JSpinner expiry = new JSpinner(new SpinnerDateModel());
     private final JCheckBox noexpiry = new JCheckBox("No expiry date");
-    private final JComboBox<String> source = new JComboBox<>(new String[] {"GreenAid CSV", "HopeNet JSON"});
+    private final JComboBox<String> source = new JComboBox<>(new String[] {"Aman (JSON)", "Tyba (JSON)"});
     private final JTable preview = Tables.make(new String[] {"Donor", "Item", "Quantity", "Expires", "Received", "Source"});
     private final JButton importbutton = Theme.primary("Import");
     private final JLabel previewnote = Theme.note("Pick a partner file and press Preview. The adapter turns it into app records.");
@@ -136,7 +136,7 @@ public class DonationsScreen extends Screen {
     }
 
     private String filekey() {
-        return source.getSelectedIndex() == 0 ? "greenaid" : "hopenet";
+        return source.getSelectedIndex() == 0 ? "aman" : "tyba";
     }
 
     private void previewfile() {

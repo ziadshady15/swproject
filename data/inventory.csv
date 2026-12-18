@@ -1,5 +1,5 @@
 kind,name,stock,reserved,minimum,expiry
-supply,Rice,71,0,20,2027-06-17
+supply,Rice,60,0,20,2027-06-30
 supply,Canned Beans,120,0,40,2027-03-15
 supply,Water Bottle,150,0,60,2027-01-05
 supply,Pasta,50,0,20,2027-04-20

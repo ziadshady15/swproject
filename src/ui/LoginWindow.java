@@ -70,9 +70,7 @@ public class LoginWindow extends JFrame {
         JTable hints = Tables.make(new String[] {"Username", "Password", "Role"});
         List<Object[]> rows = new ArrayList<>();
         rows.add(new Object[] {"coord", "coord123", "coordinator"});
-        rows.add(new Object[] {"review", "review123", "reviewer"});
         rows.add(new Object[] {"ware", "ware123", "warehouse"});
-        rows.add(new Object[] {"disp", "disp123", "dispatcher"});
         rows.add(new Object[] {"vol", "vol123", "volunteer"});
         rows.add(new Object[] {"partner", "partner123", "partner"});
         rows.add(new Object[] {"donor", "donor123", "donor"});

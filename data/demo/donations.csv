@@ -1,13 +1,14 @@
 id,donor,item,quantity,expiry,received,source
-DN1,Cedar Family Trust,Rice,40,2027-06-30,2026-11-20,manual
-DN2,Maple Street Church,Blanket,25,none,2026-11-25,manual
-DN3,Cedar Family Trust,Water Bottle,100,2027-01-05,2026-12-02,manual
-DN4,Sunrise Bakery Co,Pasta,30,2027-04-20,2026-12-08,manual
-DN5,Cedar Family Trust,Rice,10,2027-06-30,2026-12-17,manual
-DN6,GreenAid Volunteers Club,Toothpaste,24,2027-09-30,2026-12-14,GreenAid
-DN7,GreenAid Volunteers Club,Soap,30,2028-01-01,2026-12-14,GreenAid
-DN8,Oakridge Garden Group,Canned Beans,48,2027-08-15,2026-12-15,GreenAid
-DN9,Oakridge Garden Group,Blanket,10,none,2026-12-15,GreenAid
-DN10,HopeNet Youth Circle,Infant Formula,18,2027-05-10,2026-12-12,HopeNet
-DN11,HopeNet Youth Circle,Sanitary Pads,40,2028-02-01,2026-12-12,HopeNet
-DN12,Willow Lane Neighbors,Hand Sanitizer,25,2027-11-30,2026-12-13,HopeNet
+DN1,Hassan Family Trust,Rice,40,2027-06-30,2026-11-20,manual
+DN2,Shubra Neighbors Fund,Blanket,25,none,2026-11-25,manual
+DN3,Hassan Family Trust,Water Bottle,100,2027-01-05,2026-12-02,manual
+DN4,El Nour Bakery,Pasta,30,2027-04-20,2026-12-08,manual
+DN5,Hassan Family Trust,Rice,10,2027-06-30,2026-12-18,manual
+DN6,Aman Youth Club,Toothpaste,24,2027-09-30,2026-12-14,Aman
+DN7,Aman Youth Club,Soap,30,2028-01-01,2026-12-14,Aman
+DN8,Zamalek Neighbors Group,Blanket,10,none,2026-12-15,Aman
+DN9,Zamalek Neighbors Group,Lentils,40,2027-08-15,2026-12-15,Aman
+DN10,Tyba Student Circle,Infant Formula,18,2027-05-10,2026-12-12,Tyba
+DN11,Tyba Student Circle,Sanitary Pads,40,2028-02-01,2026-12-12,Tyba
+DN12,Maadi Families Network,Canned Beans,48,2027-08-15,2026-12-13,Tyba
+DN13,Maadi Families Network,Hand Sanitizer,25,none,2026-12-13,Tyba

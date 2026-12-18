@@ -36,12 +36,8 @@ public class SecureReliefService implements ReliefService {
             return true;
         }
         String list = "";
-        if (role.equals("reviewer")) {
-            list = "reviewrequest,viewrequests,viewreports,viewnotifications";
-        } else if (role.equals("warehouse")) {
+        if (role.equals("warehouse")) {
             list = "recorddonation,importdonations,buildkits,viewrequests,viewdonations,viewreports,viewnotifications";
-        } else if (role.equals("dispatcher")) {
-            list = "dispatch,viewrequests,viewdeliveries,viewvolunteers,viewallocations,viewreports,viewnotifications";
         } else if (role.equals("volunteer")) {
             list = "confirmhandoff,viewdeliveries,viewnotifications";
         } else if (role.equals("partner")) {
@@ -97,19 +93,19 @@ public class SecureReliefService implements ReliefService {
 
     @Override
     public Delivery createdelivery(String allocationid) {
-        check("Command");
+        check("dispatch");
         return real.createdelivery(allocationid);
     }
 
     @Override
     public String assignvolunteer(String deliveryid, String volunteerid) {
-        check("Command");
+        check("dispatch");
         return real.assignvolunteer(deliveryid, volunteerid);
     }
 
     @Override
     public String schedulepickup(String deliveryid, String time) {
-        check("Command");
+        check("dispatch");
         return real.schedulepickup(deliveryid, time);
     }
 
@@ -122,26 +118,26 @@ public class SecureReliefService implements ReliefService {
                 deny("confirmhandoff of a delivery that is not yours");
             }
         } else {
-            check("Command");
+            check("dispatch");
         }
         return real.confirmhandoff(deliveryid);
     }
 
     @Override
     public String markfailed(String deliveryid, String reason) {
-        check("Command");
+        check("dispatch");
         return real.markfailed(deliveryid, reason);
     }
 
     @Override
     public String canceldispatch() {
-        check("Command");
+        check("dispatch");
         return real.canceldispatch();
     }
 
     @Override
     public String retrydispatch() {
-        check("Command");
+        check("dispatch");
         return real.retrydispatch();
     }
 
@@ -296,7 +292,7 @@ public class SecureReliefService implements ReliefService {
 
     @Override
     public List<Allocation> waitingallocations() {
-        check("Command");
+        check("dispatch");
         return real.waitingallocations();
     }
 
@@ -320,19 +316,19 @@ public class SecureReliefService implements ReliefService {
 
     @Override
     public String nextcancel() {
-        check("Command");
+        check("dispatch");
         return real.nextcancel();
     }
 
     @Override
     public String nextretry() {
-        check("Command");
+        check("dispatch");
         return real.nextretry();
     }
 
     @Override
     public List<String> dispatchlog() {
-        check("Command");
+        check("dispatch");
         return real.dispatchlog();
     }
 

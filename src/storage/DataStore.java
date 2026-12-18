@@ -66,7 +66,7 @@ public class DataStore {
         new PartnerNotifier(board, this);
     }
 
-    public User login(String username, String password) { //Handles login
+    public User login(String username, String password) {
         for (User u : users) {
             if (u.getusername().equals(username) && u.checkpassword(password)) {
                 return u;
@@ -185,12 +185,10 @@ public class DataStore {
     private void loadusers() {
         if (!exists("users.csv")) {
             users.add(new User("coord", "coord123", "coordinator", "Mona Saber", ""));
-            users.add(new User("review", "review123", "reviewer", "Karim Adel", ""));
             users.add(new User("ware", "ware123", "warehouse", "Huda Fathy", ""));
-            users.add(new User("disp", "disp123", "dispatcher", "Omar Nabil", ""));
             users.add(new User("vol", "vol123", "volunteer", "Salma Ezz", "V1"));
-            users.add(new User("partner", "partner123", "partner", "Tarek Hosny", "Northside Food Bank"));
-            users.add(new User("donor", "donor123", "donor", "Laila Samir", "Cedar Family Trust"));
+            users.add(new User("partner", "partner123", "partner", "Tarek Hosny", "Nile Food Bank"));
+            users.add(new User("donor", "donor123", "donor", "Laila Samir", "Hassan Family Trust"));
             saveusers();
             return;
         }
@@ -209,9 +207,9 @@ public class DataStore {
 
     private void loadpartners() {
         if (!exists("partners.csv")) {
-            partners.add(new Partner("Northside Food Bank", "northside@example.org", true, 60));
-            partners.add(new Partner("Riverside Community Center", "riverside@example.org", true, 40));
-            partners.add(new EmergencyPartner("Lakeview Emergency Shelter", "lakeview@example.org", true, 100));
+            partners.add(new Partner("Nile Food Bank", "nilefood@example.org", true, 60));
+            partners.add(new Partner("Giza Community Center", "gizacenter@example.org", true, 40));
+            partners.add(new EmergencyPartner("Cairo Emergency Shelter", "cairoshelter@example.org", true, 100));
             savepartners();
             return;
         }
@@ -337,10 +335,10 @@ public class DataStore {
 
     private void loaddonations() {
         if (!exists("donations.csv")) {
-            donations.add(new Donation(newid("DN"), new DonationRecord("Cedar Family Trust", "Rice", 40, "2027-06-30", "2026-11-20", "manual")));
-            donations.add(new Donation(newid("DN"), new DonationRecord("Maple Street Church", "Blanket", 25, "none", "2026-11-25", "manual")));
-            donations.add(new Donation(newid("DN"), new DonationRecord("Cedar Family Trust", "Water Bottle", 100, "2027-01-05", "2026-12-02", "manual")));
-            donations.add(new Donation(newid("DN"), new DonationRecord("Sunrise Bakery Co", "Pasta", 30, "2027-04-20", "2026-12-08", "manual")));
+            donations.add(new Donation(newid("DN"), new DonationRecord("Hassan Family Trust", "Rice", 40, "2027-06-30", "2026-11-20", "manual")));
+            donations.add(new Donation(newid("DN"), new DonationRecord("Shubra Neighbors Fund", "Blanket", 25, "none", "2026-11-25", "manual")));
+            donations.add(new Donation(newid("DN"), new DonationRecord("Hassan Family Trust", "Water Bottle", 100, "2027-01-05", "2026-12-02", "manual")));
+            donations.add(new Donation(newid("DN"), new DonationRecord("El Nour Bakery", "Pasta", 30, "2027-04-20", "2026-12-08", "manual")));
             savedonations();
             return;
         }
@@ -360,12 +358,12 @@ public class DataStore {
 
     private void loadrequests() {
         if (!exists("requests.csv")) {
-            seedrequest("R1", "Northside Food Bank", "food", 20, "medium", "weekly family packs for 20 households", "approved", "2026-12-01 09:00:00", "", "approve", "ok");
-            seedrequest("R2", "Lakeview Emergency Shelter", "shelter", 8, "high", "families displaced by the storm", "approved", "2026-12-03 14:30:00", "", "approve", "urgent and verified");
-            seedrequest("R3", "Riverside Community Center", "hygiene", 10, "low", "winter hygiene drive", "approved", "2026-12-02 11:15:00", "", "approve", "ok");
-            seedrequest("R4", "Riverside Community Center", "food", 15, "medium", "food for elderly residents", "under review", "2026-12-10 10:00:00", "", "", "");
-            seedrequest("R5", "Northside Food Bank", "hygiene", 70, "low", "stock up for next quarter", "rejected", "2026-12-05 16:45:00", "monthly limit is 60 kits and 20 are already requested", "", "");
-            seedrequest("R6", "Lakeview Emergency Shelter", "food", 10, "high", "shelter kitchen supplies", "allocated", "2026-11-28 08:20:00", "", "approve", "ok");
+            seedrequest("R1", "Nile Food Bank", "food", 20, "medium", "weekly family packs for 20 households", "approved", "2026-12-01 09:00:00", "", "approve", "ok");
+            seedrequest("R2", "Cairo Emergency Shelter", "shelter", 8, "high", "families displaced by the storm", "approved", "2026-12-03 14:30:00", "", "approve", "urgent and verified");
+            seedrequest("R3", "Giza Community Center", "hygiene", 10, "low", "winter hygiene drive", "approved", "2026-12-02 11:15:00", "", "approve", "ok");
+            seedrequest("R4", "Giza Community Center", "food", 15, "medium", "food for elderly residents", "under review", "2026-12-10 10:00:00", "", "", "");
+            seedrequest("R5", "Nile Food Bank", "hygiene", 70, "low", "stock up for next quarter", "rejected", "2026-12-05 16:45:00", "monthly limit is 60 kits and 20 are already requested", "", "");
+            seedrequest("R6", "Cairo Emergency Shelter", "food", 10, "high", "shelter kitchen supplies", "allocated", "2026-11-28 08:20:00", "", "approve", "ok");
             saverequests();
             return;
         }
@@ -401,7 +399,7 @@ public class DataStore {
 
     private void loadallocations() {
         if (!exists("allocations.csv")) {
-            allocations.add(new Allocation("A1", "R6", "Lakeview Emergency Shelter", "Food Kit", 10, 10, "fifo", "reserved"));
+            allocations.add(new Allocation("A1", "R6", "Cairo Emergency Shelter", "Food Kit", 10, 10, "fifo", "reserved"));
             saveallocations();
         } else {
             for (String[] p : read("allocations.csv")) {
@@ -452,8 +450,8 @@ public class DataStore {
             addmessage("warehouse", "warning", "shortage: Toothpaste available 4 (minimum 20)");
             addmessage("warehouse", "warning", "shortage: Infant Formula available 3 (minimum 10)");
             addmessage("warehouse", "warning", "shortage: Hygiene Kits available 6 (minimum 10)");
-            addmessage("Northside Food Bank", "info", "request R5 (hygiene x70) is now rejected: monthly limit is 60 kits and 20 are already requested");
-            addmessage("Lakeview Emergency Shelter", "info", "request R6 (food x10) is now allocated");
+            addmessage("Nile Food Bank", "info", "request R5 (hygiene x70) is now rejected: monthly limit is 60 kits and 20 are already requested");
+            addmessage("Cairo Emergency Shelter", "info", "request R6 (food x10) is now allocated");
             savenotifications();
             return;
         }

@@ -1,0 +1,6 @@
+[
+  {"donor": "Aman Youth Club", "item": "Toothpaste", "qty": 24, "expires": "30/09/2027", "received": "14/12/2026"},
+  {"donor": "Aman Youth Club", "item": "Soap", "qty": 30, "expires": "01/01/2028", "received": "14/12/2026"},
+  {"donor": "Zamalek Neighbors Group", "item": "Blanket", "qty": 10, "expires": "-", "received": "15/12/2026"},
+  {"donor": "Zamalek Neighbors Group", "item": "Lentils", "qty": 40, "expires": "15/08/2027", "received": "15/12/2026"}
+]

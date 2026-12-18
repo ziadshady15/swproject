@@ -20,7 +20,7 @@ public class ReviewScreen extends Screen {
     private List<ReliefRequest> waiting = new ArrayList<>();
 
     public ReviewScreen(ReliefService service, MainWindow window) {
-        super(service, window, "Review", "Requests that passed the automatic checks wait here for the reviewer (last link of the chain).");
+        super(service, window, "Review", "Requests that passed the automatic checks wait here for the coordinator to review them (last link of the chain).");
         details.setEditable(false);
         details.setLineWrap(true);
         details.setWrapStyleWord(true);

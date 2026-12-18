@@ -14,10 +14,10 @@ import Command.DispatchManager;
 import Command.MarkFailedCommand;
 import Command.SchedulePickupCommand;
 import Adapter.DonationSource;
-import Adapter.GreenAidCsvAdapter;
-import Adapter.GreenAidCsvFile;
-import Adapter.HopeNetJsonAdapter;
-import Adapter.HopeNetJsonFile;
+import Adapter.AmanJsonAdapter;
+import Adapter.AmanJsonFile;
+import Adapter.TybaJsonAdapter;
+import Adapter.TybaJsonFile;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -233,10 +233,10 @@ public class RealReliefService implements ReliefService {
     }
 
     private DonationSource sourcefor(String partnerfile) {
-        if (partnerfile.equals("greenaid")) {
-            return new GreenAidCsvAdapter(new GreenAidCsvFile(store.getimportfolder() + "/greenaid_donations.csv"));
-        } else if (partnerfile.equals("hopenet")) {
-            return new HopeNetJsonAdapter(new HopeNetJsonFile(store.getimportfolder() + "/hopenet_donations.json"));
+        if (partnerfile.equals("aman")) {
+            return new AmanJsonAdapter(new AmanJsonFile(store.getimportfolder() + "/aman_donations.json"));
+        } else if (partnerfile.equals("tyba")) {
+            return new TybaJsonAdapter(new TybaJsonFile(store.getimportfolder() + "/tyba_donations.json"));
         }
         throw new IllegalArgumentException("unknown partner file: " + partnerfile);
     }

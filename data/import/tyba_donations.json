@@ -1,0 +1,6 @@
+[
+  {"giver": "Tyba Student Circle", "product": "Infant Formula", "units": 18, "bestBefore": "2027-05-10", "arrived": "2026-12-12"},
+  {"giver": "Tyba Student Circle", "product": "Sanitary Pads", "units": 40, "bestBefore": "2028-02-01", "arrived": "2026-12-12"},
+  {"giver": "Maadi Families Network", "product": "Canned Beans", "units": 48, "bestBefore": "2027-08-15", "arrived": "2026-12-13"},
+  {"giver": "Maadi Families Network", "product": "Hand Sanitizer", "units": 25, "bestBefore": null, "arrived": "2026-12-13"}
+]

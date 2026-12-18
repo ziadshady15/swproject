@@ -50,7 +50,7 @@ public class RequestsScreen extends Screen {
         form.addbuttons(submit);
         result.setFont(Theme.bold);
         form.addwide(result);
-        form.addwide(Theme.note("<html>Checks: required fields, then eligibility (active partner, no open request of the same type, monthly limit), then the reviewer.</html>"));
+        form.addwide(Theme.note("<html>Checks: required fields, then eligibility (active partner, no open request of the same type, monthly limit), then the coordinator reviews it.</html>"));
         form.addfiller();
         JPanel formcard = Theme.card("New request", form);
         formcard.setPreferredSize(new Dimension(360, 10));

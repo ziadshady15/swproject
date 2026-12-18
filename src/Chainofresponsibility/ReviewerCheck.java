@@ -10,7 +10,7 @@ public class ReviewerCheck extends RequestCheck {
             return;
         }
         if (r.getreviewdecision().equals("reject")) {
-            r.reject("reviewer: " + r.getreviewnote());
+            r.reject("coordinator review: " + r.getreviewnote());
             return;
         }
         forward(r);

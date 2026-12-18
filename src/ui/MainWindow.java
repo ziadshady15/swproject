@@ -63,7 +63,7 @@ public class MainWindow extends JFrame {
         addscreen("Review", new ReviewScreen(service, this), service.can("reviewrequest"));
         addscreen("Allocation", new AllocationScreen(service, this), service.can("runallocation"));
         addscreen(user.getrole().equals("volunteer") ? "My deliveries" : "Dispatch", new DispatchScreen(service, this),
-                service.can("Command") || service.can("confirmhandoff"));
+                service.can("dispatch") || service.can("confirmhandoff"));
         addscreen("Notifications", new NotificationsScreen(service, this), true);
         addscreen("Reports", new ReportsScreen(service, this), service.can("viewreports"));
         sidebar.add(Box.createVerticalGlue());

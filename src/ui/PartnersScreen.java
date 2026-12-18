@@ -29,7 +29,7 @@ public class PartnersScreen extends Screen {
     private final JTextField volunteername = new JTextField(18);
     private final JCheckBox[] days = new JCheckBox[7];
     private final JComboBox<String> usercombo = new JComboBox<>();
-    private final JComboBox<String> rolecombo = new JComboBox<>(new String[] {"coordinator", "reviewer", "warehouse", "dispatcher", "volunteer", "partner", "donor"});
+    private final JComboBox<String> rolecombo = new JComboBox<>(new String[] {"coordinator", "warehouse", "volunteer", "partner", "donor"});
     private JLabel nameerror;
     private JLabel contacterror;
     private JLabel limiterror;

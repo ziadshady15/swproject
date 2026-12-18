@@ -1,7 +1,7 @@
 id,requestid,partner,kit,requested,allocated,strategy,status
-A1,R6,Lakeview Emergency Shelter,Food Kit,10,10,fifo,delivered
-A2,R1,Northside Food Bank,Food Kit,20,8,fairshare,delivered
-A3,R4,Riverside Community Center,Food Kit,15,6,fairshare,reserved
-A4,R11,Lakeview Emergency Shelter,Food Kit,15,6,fairshare,reserved
-A5,R3,Riverside Community Center,Hygiene Kit,10,10,fairshare,reserved
-A6,R2,Lakeview Emergency Shelter,Shelter Kit,8,8,fairshare,delivered
+A1,R6,Cairo Emergency Shelter,Food Kit,10,10,fifo,delivered
+A2,R1,Nile Food Bank,Food Kit,20,8,fairshare,delivered
+A3,R4,Giza Community Center,Food Kit,15,6,fairshare,reserved
+A4,R11,Cairo Emergency Shelter,Food Kit,15,6,fairshare,reserved
+A5,R3,Giza Community Center,Hygiene Kit,10,10,fairshare,reserved
+A6,R2,Cairo Emergency Shelter,Shelter Kit,8,8,fairshare,delivered

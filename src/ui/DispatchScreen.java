@@ -22,7 +22,7 @@ import model.Volunteer;
 import proxy.ReliefService;
 
 public class DispatchScreen extends Screen {
-    private final boolean dispatcher;
+    private final boolean candispatch;
     private final JTable waiting = Tables.make(new String[] {"Allocation", "Request", "Partner", "Kit", "Kits"});
     private final JTable deliveries = Tables.make(new String[] {"Delivery", "Partner", "Kits", "Kit", "Volunteer", "Pickup", "Status", "Note"}, 6, -1);
     private final JTable log = Tables.make(new String[] {"Time", "User", "Action"});
@@ -35,10 +35,10 @@ public class DispatchScreen extends Screen {
     private final JButton retry = Theme.button("Retry");
 
     public DispatchScreen(ReliefService service, MainWindow window) {
-        super(service, window, service.can("Command") ? "Dispatch" : "My deliveries",
-                service.can("Command") ? "Each button runs a command. Cancel undoes the last one and Retry redoes it (Command). Every step is audited."
+        super(service, window, service.can("dispatch") ? "Dispatch" : "My deliveries",
+                service.can("dispatch") ? "Each button runs a command. Cancel undoes the last one and Retry redoes it (Command). Every step is audited."
                         : "Your deliveries. Confirm the handoff when the kits are delivered.");
-        dispatcher = service.can("Command");
+        candispatch = service.can("dispatch");
         Tables.widths(deliveries, 70, 200, 50, 100, 80, 130, 120, 160);
         day.setEditor(new JSpinner.DateEditor(day, "yyyy-MM-dd"));
         time.setEditor(new JSpinner.DateEditor(time, "HH:mm"));
@@ -54,7 +54,7 @@ public class DispatchScreen extends Screen {
 
         JPanel center = new JPanel(new BorderLayout(0, Theme.pad));
         center.setOpaque(false);
-        if (!dispatcher) {
+        if (!candispatch) {
             JPanel p = new JPanel(new BorderLayout(0, 8));
             p.setOpaque(false);
             p.add(Theme.scroll(deliveries), BorderLayout.CENTER);
@@ -224,7 +224,7 @@ public class DispatchScreen extends Screen {
         }
         Tables.fill(deliveries, rows);
         reselect(chosen);
-        if (!dispatcher) {
+        if (!candispatch) {
             return;
         }
         rows = new ArrayList<>();
